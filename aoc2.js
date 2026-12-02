@@ -9,7 +9,8 @@ let list = raw.split('');
 console.log(distance(list));
 
 list.sort((a, b) => color_map[a] - color_map[b]);
-let list2 = list.splice(list.indexOf('o'), list.length - list.indexOf('o')).reverse();
+let ind = list.indexOf('o');
+let list2 = list.splice(ind, list.length - ind).reverse();
 list = list.concat(list2);
 console.log(distance(list));
 
