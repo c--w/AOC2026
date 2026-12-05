@@ -22,17 +22,17 @@ function compute(result, op, check) {
         return result;
 }
 
-function traverse1(current, level, max, results) {
+function traverse1(current, level, max) {
     for (const op of opers) {
         let result = compute(current, op, false);
-        results.add(result);
+        results1.add(result);
         if (level < max)
-            traverse1(result, level + 1, max, results);
+            traverse1(result, level + 1, max);
     }
 }
 
 const results1 = new Set();
-traverse1(0, 0, 2, results1)
+traverse1(0, 0, 2)
 console.log('Part1:', Array.from(results1).reduce((acc, val) => acc + val, 0))
 
 function traverse2(current) { // bilo bi bolje bez rekurzije ali zadatak srećom nije premašio stack size limit
