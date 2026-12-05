@@ -57,7 +57,7 @@ console.log('Part1:', a.reduce((acc, val) => acc + val, 0));
 function traverse(current, results) {
     for (const op of opers) {
         let result = compute(current, op, true);
-        if (result != current && !results.has(result)) {
+        if (!results.has(result)) {
             results.add(result);
             traverse(result, results);
         }
