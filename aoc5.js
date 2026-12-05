@@ -4,22 +4,17 @@ const opers = input1.split(/\s+/).map((s) => s.trim().slice(1, -1));
 function compute(result, op, check) {
     let current = result;
     if (op.startsWith("*")) {
-        current *= parseInt(op.slice(1));
+        current *= op[1];
     } else if (op.startsWith("/")) {
-        current /= parseInt(op.slice(1));
-        current = Math.floor(current);
+        current = Math.floor(current / op[1]);
     } else if (op.includes("->")) {
-        let map = (op.match(/\d+/g) ?? []).map(Number);
-        current = parseInt(('' + current).replaceAll(map[0], map[1]))
+        current = parseInt(('' + current).replaceAll(op[0], op[3]))
     } else if (op == 'bksp') {
-        if (current < 10)
-            current = 0;
-        else
-            current = parseInt(('' + current).slice(0, -1));
+        current = Math.floor(current / 10)
     } else if (op == 'oct') {
         current = parseInt(current.toString(8));
     } else {
-        current = parseInt('' + current + op);
+        current = current * 10 + parseInt(op);
     }
     if (!check || current.toString().length < 5)
         return current;
@@ -39,7 +34,6 @@ function traverse1(current, level, max, results) {
 const results1 = new Set();
 traverse1(0, 0, 2, results1)
 console.log('Part1:', Array.from(results1).reduce((acc, val) => acc + val, 0))
-
 
 function traverse2(current) { // bilo bi bolje bez rekurzije ali zadatak srećom nije premašio stack size limit
     for (const op of opers) {
