@@ -54,17 +54,17 @@ for (const combo of combinations) {
 let a = Array.from(results)
 console.log('Part1:', a.reduce((acc, val) => acc + val, 0));
 
-function traverse(current, results) {
+function traverse(current) {
     for (const op of opers) {
         let result = compute(current, op, true);
-        if (!results.has(result)) {
-            results.add(result);
-            traverse(result, results);
+        if (!results2.has(result)) {
+            results2.add(result);
+            traverse(result);
         }
     }
 }
 
 const results2 = new Set();
-traverse(0, results2);
+traverse(0);
 let b = Array.from(results2)
 console.log('Part2:', b.reduce((acc, val) => acc + val, 0))
