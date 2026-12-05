@@ -1,21 +1,5 @@
 const input1 = "[5] [*6] [1->9] [oct] [/3] [3] [*7] [bksp] [0->9]";
 const opers = input1.split(/\s+/).map((s) => s.trim().slice(1, -1));
-const combinations = []
-const results = new Set();
-
-function pickElements(depth, maxDepth, source, current) {
-    for (let i = 0; i < source.length; i++) {
-        let my_current = [...current];
-        my_current.push(source[i]);
-        if (depth == maxDepth) {
-            combinations.push(my_current);
-        } else {
-            pickElements(depth + 1, maxDepth, source, my_current);
-        }
-    }
-}
-
-pickElements(0, 2, opers, [])
 
 function compute(result, op, check) {
     let current = result;
@@ -43,28 +27,31 @@ function compute(result, op, check) {
         return result;
 }
 
-for (const combo of combinations) {
-    let result = 0;
-    for (const op of combo) {
-        result = compute(result, op);
+function traverse1(current, level, max, results) {
+    for (const op of opers) {
+        let result = compute(current, op, false);
         results.add(result);
+        if (level < max)
+            traverse1(result, level + 1, max, results);
     }
 }
 
-let a = Array.from(results)
-console.log('Part1:', a.reduce((acc, val) => acc + val, 0));
+const results1 = new Set();
+traverse1(0, 0, 2, results1)
+console.log('Part1:', Array.from(results1).reduce((acc, val) => acc + val, 0))
 
-function traverse(current) {
+
+function traverse2(current) { // bilo bi bolje bez rekurzije ali zadatak srećom nije premašio stack size limit
     for (const op of opers) {
         let result = compute(current, op, true);
         if (!results2.has(result)) {
             results2.add(result);
-            traverse(result);
+            traverse2(result);
         }
     }
 }
 
 const results2 = new Set();
-traverse(0);
+traverse2(0);
 let b = Array.from(results2)
 console.log('Part2:', b.reduce((acc, val) => acc + val, 0))
