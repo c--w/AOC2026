@@ -7,17 +7,9 @@ function parseInput() {
     list.forEach(line => {
         let [key, values] = line.split('-');
         let connections = values.split(',');
-        let c = lights.get(key);
-        if (!c) {
-            c = new Set();
-            lights.set(key, c);
-        };
+        const c = lights.get(key) ?? lights.set(key, new Set()).get(key);
         connections.forEach(key2 => {
-            let c2 = lights.get(key2)
-            if (!c2) {
-                c2 = new Set();
-                lights.set(key2, c2);
-            }
+            const c2 = lights.get(key2) ?? lights.set(key2, new Set()).get(key2);
             c2.add(key);
             c.add(key2);
         })
@@ -88,24 +80,13 @@ while (true) {
             let [px1, py1] = coords[prevs[0]]
             let [px2, py2] = coords[prevs[1]]
             if (Math.max(px1, px2) == Math.max(py1, py2)) {
-                x = Math.max(px1, px2);
-                y = x;
-            } else if (Math.max(px1, px2) > Math.max(py1, py2)) {
-                if (px1 > px2) {
-                    x = px1;
-                    y = py2;
-                } else {
-                    x = px2;
-                    y = py1;
-                }
+                x = y = Math.max(px1, px2);
+            } else if (Math.max(px1, px2) > Math.max(py1, py2) && px1 > px2 || Math.max(px1, px2) < Math.max(py1, py2) && py1 < py2) {
+                x = px1;
+                y = py2;
             } else {
-                if (py1 > py2) {
-                    x = px2;
-                    y = py1;
-                } else {
-                    x = px1;
-                    y = py2;
-                }
+                x = px2;
+                y = py1;
             }
         }
         grid[y][x] = key;
@@ -122,7 +103,8 @@ while (true) {
     nexts = new_nexts;
 }
 
-while (true) {
+let i = 0;
+while (i++ < 5) {
     print();
     flipD(['1', '2', '3', '2026'])
     print();
